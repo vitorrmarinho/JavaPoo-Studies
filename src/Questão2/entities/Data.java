@@ -4,68 +4,123 @@ public class Data {
     private int mes;
     private int ano;
 
-    private static final String[] MESES = {
-            "janeiro" , "fevereiro", "março", "abril", "maio" , "junho", "julho", "agosto",
-            "setembro", "outubro" , "novembro", "dezembro"
-    };
-    public Data(int dia, int mes, int ano){
-        if (dataValida(dia, mes, ano)){
+    // O construtor com o metodo de validar para ver se os parametros são permitidos
+    public Data(int dia, int mes, int ano) {
+        if(validarData(dia, mes, ano)){
             this.dia = dia;
             this.mes = mes;
             this.ano = ano;
-        }
-        else{
+        }else{
+            //Se nao exister a data inserida ele vai igualar tudo a um = 1/1/1
+
             this.dia = 1;
             this.mes = 1;
             this.ano = 1;
+
+        }
+
+    }
+
+    private boolean validarData(int dia, int mes, int ano){
+        //Valida a data para ver se ela pode existir
+        if(ano < 1) return false;
+        if(mes < 1 || mes > 12) return false;
+        //Usa a função conferirData para se o mes tem os dias permitidos para que possa ser inserido
+        if(dia < 1 || dia > conferirData(mes, ano)) return false;
+        // Se tudo ocorrer bem ele retorna true
+        return true;
+
+    }
+
+    public boolean bissexto(int ano){
+        //Verifica se o ano eh bissexto
+        if((ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0)){
+            return true;
+
+        }
+        return false;
+
+    }
+
+    private int conferirData(int mes, int ano){
+        // Confere o mes para saber quantos dias ele vai ter
+        switch (mes) {
+            case 2:
+                return (bissexto(ano)) ? 29 : 28;
+
+            case 4: case 6: case 9: case 11:
+                return 30;
+
+            default:
+                return 31;
+
         }
     }
 
-    private static boolean anoBissexto(int ano){
-        return (ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0);
-    }
-    private static int diasDoMes(int mes, int ano){
-        switch (mes){
-            case 2:
-                return anoBissexto(ano) ? 29 : 28;
-            case 4: case 6: case 9: case 11:
-                return 30;
-            default:
-                return 31;
-        }
-    }
-    private static boolean dataValida(int dia, int mes,int ano){
-        if (ano < 1) return false;
-        if (mes < 1 || mes > 12) return false;
-        return dia >= 1 && dia <= diasDoMes(mes, ano);
-    }
-    public int compara(Data outra){
-        if(this.ano != outra.ano) return this.ano > outra.ano ? 1 : -1;
-        if (this.mes != outra.mes) return this.mes > outra.mes ? 1 : -1;
-        if (this.dia != outra.dia) return this.dia > outra.dia ? 1 : -1;
-        return 0;
-    }
-    public int getDia(){
+    //Mostra o valor que esta guardado no objeto
+    public int getDia() {
         return dia;
     }
-    public int getMes(){
+
+    public int getMes() {
         return mes;
     }
-    public String getMesExtenso(){
-        return MESES[mes - 1];
-    }
-    public int getAno(){
+
+    public int getAno() {
         return ano;
     }
-    public boolean isBissexto(){
-        return anoBissexto(ano);
+
+    // Ja o set muda o valor do objeto para o que foi recebisdo
+
+    //Vai voltar o nome dependendo do espaço que foi inserido
+    public String getMesExtenso(){
+        String[] nomes = {"Janeiro", "Fevereiro", "Marco", "Abril",
+                "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"};
+
+        // Retorna o valor do mes inserido voltando o nome do mes
+        return nomes[mes - 1];
+
     }
-    @Override
+
+    //Verifica se o mes eh igual ao outro e retorna um numero
+    public int comparar(Data data){
+        if(this.ano > data.ano){
+            return 1;
+
+        }else{
+            if(this.ano < data.ano){
+                return -1;
+
+            }else{
+                if(this.mes > data.mes){
+                    return 1;
+
+                }else{
+                    if(this.mes < data.mes){
+                        return -1;
+
+                    }else{
+                        if(this.dia > data.dia){
+                            return 1;
+
+                        }else{
+                            if(this.dia < data.dia){
+                                return -1;
+
+                            }else{
+                                return 0;
+
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    //Clona os valores
     public Data clone(){
-        return new Data(dia, mes, ano);
-    }
-    @Override
-    public String toString(){
-        return String.format("%02d/%02d/%04d", dia, mes, ano);
+        return new Data(this.dia, this.mes, this.ano);
+
     }
 }
