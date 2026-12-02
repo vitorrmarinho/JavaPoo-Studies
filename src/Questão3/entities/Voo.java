@@ -1,17 +1,32 @@
 package Questão3.entities;
+
 import Questão2.entities.Data;
 
 public class Voo {
+
     private int numero;
     private Data data;
-    private boolean[] ocupadas = new boolean[100]; // índice 0 = cadeira 1
+    private boolean[] ocupadas; // índice 0 = cadeira 1
 
     public Voo(int numero, Data data) {
-        this.numero = numero;
-        this.data = data.clone();
+        this(numero, data, 100);
     }
 
-    /** Número da primeira cadeira livre, ou 0 se o voo estiver lotado. */
+    public Voo(int numero, Data data, int maxVagas) {
+
+        if (maxVagas <= 0) {
+            throw new IllegalArgumentException("Capacidade inválida");
+        }
+
+        if (data == null) {
+            throw new IllegalArgumentException("Data não pode ser nula");
+        }
+
+        this.numero = numero;
+        this.data = data.clone();
+        this.ocupadas = new boolean[maxVagas];
+    }
+
     public int proximoLivre() {
         for (int i = 0; i < ocupadas.length; i++) {
             if (!ocupadas[i]) {
@@ -21,7 +36,6 @@ public class Voo {
         return 0;
     }
 
-    /** Retorna true se a cadeira estiver ocupada (false se livre ou inexistente). */
     public boolean verifica(int cadeira) {
         if (cadeira < 1 || cadeira > ocupadas.length) {
             return false;
@@ -29,33 +43,44 @@ public class Voo {
         return ocupadas[cadeira - 1];
     }
 
-    /** Ocupa a cadeira. Retorna false se ela não existir ou já estiver ocupada. */
     public boolean ocupa(int cadeira) {
         if (cadeira < 1 || cadeira > ocupadas.length || ocupadas[cadeira - 1]) {
             return false;
         }
+
         ocupadas[cadeira - 1] = true;
         return true;
     }
 
-    /** Quantidade de cadeiras livres. */
     public int vagas() {
         int livres = 0;
+
         for (boolean o : ocupadas) {
             if (!o) {
                 livres++;
             }
         }
+
         return livres;
     }
 
-    public int getVoo() { return numero; }
+    public int getVoo() {
+        return numero;
+    }
 
-    public Data getData() {return data.clone(); }
+    public Data getData() {
+        return data.clone();
+    }
 
-    public Voo clone(){
-        Voo copia = new Voo(this.numero, this.data);
+    public int getMaxVagas() {
+        return ocupadas.length;
+    }
+
+    @Override
+    public Voo clone() {
+        Voo copia = new Voo(this.numero, this.data, ocupadas.length);
         copia.ocupadas = this.ocupadas.clone();
+
         return copia;
     }
 }

@@ -2,6 +2,7 @@ package Questão3.application;
 
 import Questão2.entities.Data;
 import Questão3.entities.Voo;
+import Questão3.entities.VooFumante;
 
 public class Program {
     public static void main(String[] args) {
@@ -58,5 +59,8 @@ public class Program {
         System.out.println("\nApós ocupar cadeira 5 no original:");
         System.out.println("Cadeira 5 no original: " + voo1.verifica(5));
         System.out.println("Cadeira 5 no clone: " + voo2.verifica(5));
+
+        // testa VooFumante
+        VooFumante voo = new VooFumante(101, new Data(2,12,2026),100,20);
     }
 }
