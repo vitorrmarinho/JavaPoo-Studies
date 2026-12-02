@@ -1,4 +1,4 @@
-import entities.Aluno;
+import Questão2.entities.Aluno;
 
 void main() {
     Aluno aluno = new Aluno(001,"Vitor", 5,7,7);
